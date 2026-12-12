@@ -1,46 +1,46 @@
 ﻿using System;
 
-namespace tumakov6.Новая_папка
+namespace hm6
 {
-    enum AccountType2
+    enum AccountType
     {
         DepositAccount,
         CreditAccount,
         CurrentAccount
     }
-    class BankAccount2
+    class BankAccount
     {
-        private static long nextAccountNumber = 100000000;
-        private string accountNumber2;
-        private decimal balance2;
-        private AccountType2 accountType3;
-        public string AccountNumber => accountNumber2;
-        public decimal Balance
+        private string accountNumber;
+        private decimal balance;
+        private AccountType accountType;
+        public string AccountNumber
         {
-            get { return balance2; }
-            set { balance2 = value; }
+            get { return accountNumber; }
+            set { accountNumber = value; }
         }
 
-        public AccountType2 AccountType
+        public decimal Balance
         {
-            get { return accountType3; }
-            set { accountType3 = value; }
+            get { return balance; }
+            set { balance = value; }
         }
-        public BankAccount2(decimal initialBalance, AccountType2 accountType)
+
+        public AccountType AccountType
         {
-            accountNumber2 = GenerateAccountNumber();
-            Balance = initialBalance;
-            AccountType = accountType;
+            get { return accountType; }
+            set { accountType = value; }
         }
-        private string GenerateAccountNumber() // генерация 
+        public BankAccount(string accNum, decimal bal, AccountType type)
         {
-            return (nextAccountNumber++).ToString(); // метод  берёт текущее значение счётчика, превращает его в строку и увеличивает счётчик на единицу
+            AccountNumber = accNum;
+            Balance = bal;
+            AccountType = type;
         }
-        public void DisplayAccountDetails2()
+        public void PrintAccountDetails()
         {
-            Console.WriteLine($"Номер счёта: {accountNumber2}");
-            Console.WriteLine($"Баланс: {balance2}");
-            Console.WriteLine($"Тип счёта: {accountType3}");
+            Console.WriteLine($"Номер счета: {accountNumber}");
+            Console.WriteLine($"Баланс: {balance}");
+            Console.WriteLine($"Тип счета: {accountType}");
         }
     }
 }
