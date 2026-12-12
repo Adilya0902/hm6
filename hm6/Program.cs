@@ -1,78 +1,67 @@
 ﻿using System;
 
-namespace hm6
+namespace tumakov6.упр_7._3
 {
-    class Building
+    public class BankAccount3
     {
-        private static long lastBuildingId = 100000000;
-        private long buildingId;
-        private double height;
-        private int floors;
-        private int apartmentsTotal;
-        private int entrances;
-        public long BuildingId => buildingId;
-        public double Height
+        private static long nextAccountNumber3 = 100000000;
+        private string accountNumber3;
+        private decimal balance3;
+        private string ownerName3;
+
+        public string AccountNumber => accountNumber3;
+        public decimal Balance3
         {
-            get { return height; }
-            set { height = value; }
+            get { return balance3; }
+            set { balance3 = value; }
         }
-        public int Floors
+        public string OwnerName3
         {
-            get { return floors; }
-            set { floors = value; }
-        }
-        public int ApartmentsTotal
-        {
-            get { return apartmentsTotal; }
-            set { apartmentsTotal = value; }
-        }
-        public int Entrances
-        {
-            get { return entrances; }
-            set { entrances = value; }
-        }
-        public Building(double height, int floors, int apartmentsTotal, int entrances)
-        {
-            buildingId = GenerateBuildingId(); // генерируем уникальный ID
-            Height = height;
-            Floors = floors;
-            ApartmentsTotal = apartmentsTotal;
-            Entrances = entrances;
-        }
-        private long GenerateBuildingId()
-        {
-            return ++lastBuildingId;
+            get { return ownerName3; }
+            set { ownerName3 = value; }
         }
 
-        //Метод для расчёта средней высоты этажа
-        public double FloorHeight()
+        public BankAccount3(decimal initialBalance, string ownerName)
         {
-            return Height / Floors;
+            accountNumber3 = GenerateAccountNumber3(); // Уникальный номер генерируется автоматически
+            Balance3 = initialBalance;
+            OwnerName3 = ownerName;
         }
 
-        //Метод для расчёта количества квартир в подъезде
-        public int ApartmentsPerEntrance()
+        private string GenerateAccountNumber3()
         {
-            return ApartmentsTotal / Entrances;
+            return nextAccountNumber3++.ToString();
         }
 
-        //Метод для расчёта количества квартир на этаже
-        public int ApartmentsPerFloor()
+        //Метод для вывода информации о счёте
+        public void ShowAccountDetails3()
         {
-            return ApartmentsPerEntrance() / Floors;
+            Console.WriteLine($"Номер счёта: {accountNumber3}");
+            Console.WriteLine($"Имя владельца: {ownerName3}");
+            Console.WriteLine($"Текущий баланс: {balance3}");
         }
 
-        //Метод для вывода полной информации о здании
-        public void PrintBuildingDetails()
+        //Метод для пополнения счёта
+        public void Deposit(decimal amount)
         {
-            Console.WriteLine($"Уникальный номер здания: {buildingId}");
-            Console.WriteLine($"Высота здания: {height} метров");
-            Console.WriteLine($"Количество этажей: {floors}");
-            Console.WriteLine($"Всего квартир: {apartmentsTotal}");
-            Console.WriteLine($"Количество подъездов: {entrances}");
-            Console.WriteLine($"Средняя высота этажа: {FloorHeight()} метров");
-            Console.WriteLine($"Квартир в подъезде: {ApartmentsPerEntrance()}");
-            Console.WriteLine($"Квартир на этаже: {ApartmentsPerFloor()}");
+            balance3 += amount;
+            Console.WriteLine($"{amount} зачислено на счёт");
+        }
+
+        // Метод для снятия средств со счёта
+        public bool Withdraw(decimal amount)
+        {
+            if (balance3 >= amount)
+            {
+                balance3 -= amount;
+                Console.WriteLine($"{amount} снято со счёта");
+                return true;
+            }
+            else
+            {
+                Console.WriteLine("Недостаточно средств на счёте");
+                return false;
+            }
         }
     }
 }
