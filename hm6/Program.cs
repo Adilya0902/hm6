@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace tumakov6.дз_7._1
+namespace hm6
 {
     class Building
     {
