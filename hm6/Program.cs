@@ -1,78 +1,46 @@
 ﻿using System;
 
-namespace hm6
+namespace tumakov6.Новая_папка
 {
-    class Building
+    enum AccountType2
     {
-        private static long lastBuildingId = 100000000;
-        private long buildingId;
-        private double height;
-        private int floors;
-        private int apartmentsTotal;
-        private int entrances;
-        public long BuildingId => buildingId;
-        public double Height
+        DepositAccount,
+        CreditAccount,
+        CurrentAccount
+    }
+    class BankAccount2
+    {
+        private static long nextAccountNumber = 100000000;
+        private string accountNumber2;
+        private decimal balance2;
+        private AccountType2 accountType3;
+        public string AccountNumber => accountNumber2;
+        public decimal Balance
         {
-            get { return height; }
-            set { height = value; }
-        }
-        public int Floors
-        {
-            get { return floors; }
-            set { floors = value; }
-        }
-        public int ApartmentsTotal
-        {
-            get { return apartmentsTotal; }
-            set { apartmentsTotal = value; }
-        }
-        public int Entrances
-        {
-            get { return entrances; }
-            set { entrances = value; }
-        }
-        public Building(double height, int floors, int apartmentsTotal, int entrances)
-        {
-            buildingId = GenerateBuildingId(); // генерируем уникальный ID
-            Height = height;
-            Floors = floors;
-            ApartmentsTotal = apartmentsTotal;
-            Entrances = entrances;
-        }
-        private long GenerateBuildingId()
-        {
-            return ++lastBuildingId;
+            get { return balance2; }
+            set { balance2 = value; }
         }
 
-        //Метод для расчёта средней высоты этажа
-        public double FloorHeight()
+        public AccountType2 AccountType
         {
-            return Height / Floors;
+            get { return accountType3; }
+            set { accountType3 = value; }
         }
-
-        //Метод для расчёта количества квартир в подъезде
-        public int ApartmentsPerEntrance()
+        public BankAccount2(decimal initialBalance, AccountType2 accountType)
         {
-            return ApartmentsTotal / Entrances;
+            accountNumber2 = GenerateAccountNumber();
+            Balance = initialBalance;
+            AccountType = accountType;
         }
-
-        //Метод для расчёта количества квартир на этаже
-        public int ApartmentsPerFloor()
+        private string GenerateAccountNumber() // генерация 
         {
-            return ApartmentsPerEntrance() / Floors;
+            return (nextAccountNumber++).ToString(); // метод  берёт текущее значение счётчика, превращает его в строку и увеличивает счётчик на единицу
         }
-
-        //Метод для вывода полной информации о здании
-        public void PrintBuildingDetails()
+        public void DisplayAccountDetails2()
         {
-            Console.WriteLine($"Уникальный номер здания: {buildingId}");
-            Console.WriteLine($"Высота здания: {height} метров");
-            Console.WriteLine($"Количество этажей: {floors}");
-            Console.WriteLine($"Всего квартир: {apartmentsTotal}");
-            Console.WriteLine($"Количество подъездов: {entrances}");
-            Console.WriteLine($"Средняя высота этажа: {FloorHeight()} метров");
-            Console.WriteLine($"Квартир в подъезде: {ApartmentsPerEntrance()}");
-            Console.WriteLine($"Квартир на этаже: {ApartmentsPerFloor()}");
+            Console.WriteLine($"Номер счёта: {accountNumber2}");
+            Console.WriteLine($"Баланс: {balance2}");
+            Console.WriteLine($"Тип счёта: {accountType3}");
         }
     }
 }
